@@ -18,6 +18,6 @@ Remove an installed DISPLACE binary
 }
 \examples{
 \dontrun{
-uninstall_displace("1.6.6-7f2656fb")
+uninstall_displace("1.9.5-e454852e")
 }
 }

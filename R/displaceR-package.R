@@ -75,6 +75,6 @@
     "displaceR runs DISPLACE, developed by Francois Bastardie and colleagues ",
     "at DTU Aqua.\n",
     "The model and all its science are theirs: https://displace-project.org/\n",
-    "Cite the DISPLACE papers when publishing results -- citation(\"displaceR\")."
+    "Cite displaceR and the DISPLACE papers when publishing results -- citation(\"displaceR\")."
   )
 }

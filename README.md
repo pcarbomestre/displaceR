@@ -121,20 +121,19 @@ install_displace(from = "displace-<sha>-<platform>.tar.gz")
 
 #### Choosing a DISPLACE version
 
-Several DISPLACE versions can be installed side by side; each lives in its own
-directory under the cache, keyed by its label.
+The manifest publishes one build, `1.9.5-e454852e` (plain upstream DISPLACE
+1.9.5). Earlier builds (1.6.6, 1.8.0, 1.9.3) were withdrawn in displaceR 0.1.0.
+Several versions can still be installed side by side, for example one you built
+yourself with `install_displace(from = ...)`. Each lives in its own directory
+under the cache, keyed by its label.
 
 ```r
 displace_versions()                       # what the manifest can install
 install_displace()                        # the pinned default: plain upstream 1.9.5
-install_displace("1.9.3-7cf6378e")        # plain upstream 1.9.3
-install_displace("1.8.0-96eadecb-westcoast-repro")  # 1.8.0 + westcoast patches
-install_displace("1.8.0-96eadecb")        # plain upstream 1.8.0
-install_displace("1.6.6-7f2656fb-beta2")  # the previous version
 displace_installed()                      # what is on this machine
 
 # Pick one per run:
-run_displace(..., binary = displace_path("1.6.6-7f2656fb-beta2"))
+run_displace(..., binary = displace_path("1.9.5-e454852e"))
 ```
 
 The default is pinned for reproducibility and moves only deliberately. Do not

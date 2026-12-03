@@ -714,7 +714,7 @@ print.displace_version <- function(x, ...) {
 #' @export
 #' @examples
 #' \dontrun{
-#' uninstall_displace("1.6.6-7f2656fb")
+#' uninstall_displace("1.9.5-e454852e")
 #' }
 uninstall_displace <- function(version) {
   if (missing(version) || !length(version) || !nzchar(version)) {
