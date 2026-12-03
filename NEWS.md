@@ -1,3 +1,10 @@
+# displaceR 0.1.0.9000
+
+* displaceR 0.1.0 is archived on Zenodo, DOI
+  [10.5281/zenodo.24767839](https://doi.org/10.5281/zenodo.24767839) (concept DOI for all versions:
+  [10.5281/zenodo.24767838](https://doi.org/10.5281/zenodo.24767838)). `CITATION.cff`, `citation("displaceR")` and
+  the README now carry the DOI.
+
 # displaceR 0.1.0
 
 First public release, archived on Zenodo with a DOI. Everything in the

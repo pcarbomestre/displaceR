@@ -14,6 +14,14 @@ abstract: >-
   case studies can be driven from R on Linux, macOS and Windows without a
   compiler, CMake or root access.
 version: 0.1.0
+doi: 10.5281/zenodo.24767838
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24767838
+    description: Concept DOI, all versions of displaceR
+  - type: doi
+    value: 10.5281/zenodo.24767839
+    description: displaceR 0.1.0
 date-released: "2026-12-02"
 license: GPL-2.0
 repository-code: "https://github.com/pcarbomestre/displaceR"
