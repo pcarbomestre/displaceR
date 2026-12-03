@@ -7,7 +7,8 @@ Authors@R: c(
            comment = "Author of this R interface only, not of DISPLACE"),
     person("Francois", "Bastardie", email = "fba@aqua.dtu.dk",
            role = c("aut", "cph"),
-           comment = "Author and copyright holder of the DISPLACE simulator
+           comment = "Co-author of this R package, and author and copyright
+                      holder of the DISPLACE simulator
                       (https://github.com/frabas/DISPLACE_GUI), which this
                       package runs but does not modify"),
     person("Tracey", "Mangin", role = "aut"),

@@ -13,9 +13,9 @@
 #' <https://displace-project.org/>). The model, the science behind it, and its
 #' validation are entirely theirs.
 #'
-#' This package is an unaffiliated R interface. It implements no model
-#' behaviour: it installs the simulator, writes its input files, launches it,
-#' and reads its outputs. Every number it returns was computed by DISPLACE.
+#' This package is an R interface, co-authored with Francois Bastardie. It
+#' implements no model behaviour: it installs the simulator, writes its input
+#' files, launches it, and reads its outputs. Every number it returns was computed by DISPLACE.
 #'
 #' **Cite DISPLACE for the model and displaceR for the software.**
 #' `citation("displaceR")` returns both. Questions about the model belong with

@@ -20,9 +20,9 @@ DISPLACE is developed by Francois Bastardie and colleagues at DTU Aqua
 <https://displace-project.org/>). The model, the science behind it, and its
 validation are entirely theirs.
 
-This package is an unaffiliated R interface. It implements no model
-behaviour: it installs the simulator, writes its input files, launches it,
-and reads its outputs. Every number it returns was computed by DISPLACE.
+This package is an R interface, co-authored with Francois Bastardie. It
+implements no model behaviour: it installs the simulator, writes its input
+files, launches it, and reads its outputs. Every number it returns was computed by DISPLACE.
 
 **Cite DISPLACE for the model and displaceR for the software.**
 `citation("displaceR")` returns both. Questions about the model belong with
@@ -96,7 +96,7 @@ Useful links:
 Authors:
 \itemize{
   \item Pol Carbó-Mestre \email{polcarbo@gmail.com} (Author of this R interface only, not of DISPLACE)
-  \item Francois Bastardie \email{fba@aqua.dtu.dk} (Author and copyright holder of the DISPLACE simulator (https://github.com/frabas/DISPLACE_GUI), which this package runs but does not modify) [copyright holder]
+  \item Francois Bastardie \email{fba@aqua.dtu.dk} (Co-author of this R package, and author and copyright holder of the DISPLACE simulator (https://github.com/frabas/DISPLACE_GUI), which this package runs but does not modify) [copyright holder]
   \item Tracey Mangin
   \item Christopher M. Free
 }

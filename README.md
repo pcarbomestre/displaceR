@@ -10,8 +10,8 @@
 > work behind it are entirely theirs:
 > **<https://github.com/frabas/DISPLACE_GUI>** · **<https://displace-project.org/>**
 >
-> `displaceR` is a **third-party R wrapper**, not affiliated with or endorsed by
-> the DISPLACE project. It contains **no model code** and implements **no model
+> `displaceR` is an **R wrapper** for DISPLACE, co-authored with Francois
+> Bastardie. It contains **no model code** and implements **no model
 > behaviour**. It installs the simulator, writes its input files, runs it, and
 > reads its outputs — nothing more. Every number it produces comes from
 > DISPLACE.
@@ -416,7 +416,7 @@ the exact upstream commit, which `displace_version()` reports.
 | | |
 |---|---|
 | **The DISPLACE model** | Francois Bastardie and colleagues, DTU Aqua. Copyright © 2012–2026 Francois Bastardie. All model code, science and validation. |
-| **This package** | An unaffiliated R interface. No model code, no model behaviour, no scientific contribution. |
+| **This package** | An R interface, co-authored with Francois Bastardie. No model code, no model behaviour, no scientific contribution. |
 
 Related work by the DISPLACE authors, which this package deliberately does not
 duplicate:
