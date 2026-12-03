@@ -1,5 +1,8 @@
 # displaceR <img src="man/figures/logo.svg" align="right" height="280" alt="displaceR logo" />
 
+<!-- Zenodo DOI badge: after the first release, replace with
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+
 > ### This is not the DISPLACE model
 >
 > **DISPLACE** is developed by **[Francois Bastardie](https://orbit.dtu.dk/en/persons/fran%C3%A7ois-bastardie)
@@ -13,10 +16,10 @@
 > reads its outputs — nothing more. Every number it produces comes from
 > DISPLACE.
 >
-> **If you publish results, cite the DISPLACE papers, not this package**
-> (see [Citing](#citing)). Questions about the *model* belong with the DISPLACE
-> project; only problems with *this R interface* belong in this repository's
-> issues.
+> **If you publish results, cite the DISPLACE papers for the model and
+> `displaceR` for the software** (see [Citing](#citing)). Questions about the
+> *model* belong with the DISPLACE project; only problems with *this R
+> interface* belong in this repository's issues.
 
 Run the [DISPLACE](https://displace-project.org/) individual-based fisheries
 simulator from R — on **Linux, macOS or Windows** — **without a compiler,
@@ -362,14 +365,24 @@ See [`docs/needs-you.md`](docs/needs-you.md) for what is outstanding and
 
 ## Citing
 
-**Cite DISPLACE, not `displaceR`.** The model did the work; this package only
-started the process and parsed the output. In R:
+**Cite both.** The DISPLACE papers credit the model, which did the work.
+`displaceR` credits the software that installed, ran and read it. In R:
 
 ```r
-citation("displaceR")     # returns the DISPLACE papers
+citation("displaceR")     # displaceR plus the DISPLACE papers
 ```
 
-The primary reference:
+To cite `displaceR`:
+
+> Carbó-Mestre P, Bastardie F, Mangin T, Free CM (2026). displaceR: an R
+> wrapper for DISPLACE fisheries simulations (R package version 0.1.0).
+> <https://github.com/pcarbomestre/displaceR>
+> <!-- DOI: add https://doi.org/10.5281/zenodo.XXXXXXX after the first release -->
+
+GitHub's "Cite this repository" button and the Zenodo record read the same
+metadata from [`CITATION.cff`](CITATION.cff).
+
+To cite the DISPLACE model, the primary reference:
 
 > Bastardie F, Nielsen JR, Miethe T (2014). DISPLACE: a dynamic,
 > individual-based model for spatial fishing planning and effort displacement —
@@ -395,10 +408,8 @@ Further DISPLACE publications:
 > fishing. *Ecosphere* 8(2):e01696.
 > [doi:10.1002/ecs2.1696](https://doi.org/10.1002/ecs2.1696)
 
-If it helps reproducibility to record how you ran the model, name the interface
-in your methods text — along with the exact upstream commit, which
-`displace_version()` reports — rather than adding this package to your
-reference list.
+For reproducibility, also report the DISPLACE build in your methods text:
+the exact upstream commit, which `displace_version()` reports.
 
 ## Credit and scope
 

@@ -1,0 +1,82 @@
+cff-version: 1.2.0
+message: >-
+  If you use displaceR, please cite it as below, and cite the DISPLACE
+  publications for the model itself (see citation("displaceR") in R).
+type: software
+title: "displaceR: an R wrapper for DISPLACE fisheries simulations"
+abstract: >-
+  An R interface to DISPLACE, the dynamic, individual-based model for spatial
+  fishing planning and effort displacement developed by Francois Bastardie and
+  colleagues at DTU Aqua (Bastardie, Nielsen and Miethe 2014). The package
+  contains no model code and implements no model behaviour. It installs a
+  prebuilt DISPLACE binary, writes and validates its input files, runs it, and
+  reads its SQLite and text outputs back into data frames, so that DISPLACE
+  case studies can be driven from R on Linux, macOS and Windows without a
+  compiler, CMake or root access.
+version: 0.1.0
+date-released: "2026-12-02"
+license: GPL-2.0
+repository-code: "https://github.com/pcarbomestre/displaceR"
+keywords:
+  - R
+  - DISPLACE
+  - fisheries
+  - individual-based model
+  - agent-based model
+  - effort displacement
+  - marine spatial planning
+  - simulation
+authors:
+  - given-names: Pol
+    family-names: Carbó-Mestre
+    affiliation: >-
+      Marine Science Institute, University of California, Santa Barbara;
+      Bren School of Environmental Science and Management, University of
+      California, Santa Barbara; Environmental Markets Lab, University of
+      California, Santa Barbara
+  - given-names: Francois
+    family-names: Bastardie
+    affiliation: >-
+      Section for Ecosystem-Based Management, Institute for Aquatic Resources,
+      Technical University of Denmark
+  - given-names: Tracey
+    family-names: Mangin
+    affiliation: >-
+      Marine Science Institute, University of California, Santa Barbara;
+      Bren School of Environmental Science and Management, University of
+      California, Santa Barbara; Environmental Markets Lab, University of
+      California, Santa Barbara
+  - given-names: Christopher M.
+    family-names: Free
+    affiliation: >-
+      Marine Science Institute, University of California, Santa Barbara;
+      Bren School of Environmental Science and Management, University of
+      California, Santa Barbara
+references:
+  - type: software
+    title: "DISPLACE: a dynamic, individual-based model for spatial fishing planning and effort displacement"
+    authors:
+      - given-names: Francois
+        family-names: Bastardie
+      - name: DTU Aqua
+    repository-code: "https://github.com/frabas/DISPLACE_GUI"
+    url: "https://displace-project.org/"
+    license: GPL-2.0
+  - type: article
+    title: >-
+      DISPLACE: a dynamic, individual-based model for spatial fishing planning
+      and effort displacement - integrating underlying fish population models
+    authors:
+      - given-names: Francois
+        family-names: Bastardie
+      - given-names: J. Rasmus
+        family-names: Nielsen
+      - given-names: Tanja
+        family-names: Miethe
+    journal: Canadian Journal of Fisheries and Aquatic Sciences
+    year: 2014
+    volume: 71
+    issue: 3
+    start: 366
+    end: 386
+    doi: 10.1139/cjfas-2013-0126

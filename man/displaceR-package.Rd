@@ -24,10 +24,10 @@ This package is an unaffiliated R interface. It implements no model
 behaviour: it installs the simulator, writes its input files, launches it,
 and reads its outputs. Every number it returns was computed by DISPLACE.
 
-**Cite DISPLACE, not this package.** `citation("displaceR")` returns the
-DISPLACE references. Questions about the model belong with the DISPLACE
-project; only problems with this R interface belong in this package's issue
-tracker.
+**Cite DISPLACE for the model and displaceR for the software.**
+`citation("displaceR")` returns both. Questions about the model belong with
+the DISPLACE project; only problems with this R interface belong in this
+package's issue tracker.
 }
 
 \section{Getting started}{
@@ -91,11 +91,14 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Pol Carbo Mestre \email{polcarbo@gmail.com} (Author of this R interface only, not of DISPLACE)
+\strong{Maintainer}: Pol Carbó-Mestre \email{polcarbo@gmail.com} (Author of this R interface only, not of DISPLACE)
 
 Authors:
 \itemize{
+  \item Pol Carbó-Mestre \email{polcarbo@gmail.com} (Author of this R interface only, not of DISPLACE)
   \item Francois Bastardie \email{fba@aqua.dtu.dk} (Author and copyright holder of the DISPLACE simulator (https://github.com/frabas/DISPLACE_GUI), which this package runs but does not modify) [copyright holder]
+  \item Tracey Mangin
+  \item Christopher M. Free
 }
 
 Other contributors:

@@ -17,10 +17,10 @@
 #' behaviour: it installs the simulator, writes its input files, launches it,
 #' and reads its outputs. Every number it returns was computed by DISPLACE.
 #'
-#' **Cite DISPLACE, not this package.** `citation("displaceR")` returns the
-#' DISPLACE references. Questions about the model belong with the DISPLACE
-#' project; only problems with this R interface belong in this package's issue
-#' tracker.
+#' **Cite DISPLACE for the model and displaceR for the software.**
+#' `citation("displaceR")` returns both. Questions about the model belong with
+#' the DISPLACE project; only problems with this R interface belong in this
+#' package's issue tracker.
 #'
 #' @section Getting started:
 #'

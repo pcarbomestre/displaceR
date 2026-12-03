@@ -1,3 +1,16 @@
+# displaceR 0.1.0
+
+First public release, archived on Zenodo with a DOI. Everything in the
+development versions 0.1.0.9000 to 0.1.0.9005 below is part of it.
+
+* displaceR is now citable software. `CITATION.cff` (read by GitHub and
+  Zenodo) and `citation("displaceR")` cite Carbó-Mestre, Bastardie, Mangin and
+  Free (2026), alongside the DISPLACE publications. The guidance changes from
+  "cite DISPLACE, not displaceR" to "cite DISPLACE for the model and displaceR
+  for the software used to run it".
+* Tracey Mangin and Christopher M. Free are added as authors.
+* The manifest default is still `1.9.5-e454852e`.
+
 # displaceR 0.1.0.9005
 
 * The manifest default is now `1.9.5-e454852e`: plain upstream DISPLACE 1.9.5
@@ -204,9 +217,9 @@
   full test suite, golden tests included, passes against both simulator
   versions.
 
-# displaceR 0.1.0
+# displaceR 0.0.1 (initial implementation, never released)
 
-First release. Implements Phases 1–4 of the plan in `CLAUDE.md`.
+Implements Phases 1–4 of the plan in `CLAUDE.md`.
 
 ## Build pipeline (Phase 1)
 

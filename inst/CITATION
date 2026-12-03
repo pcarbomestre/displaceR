@@ -1,10 +1,22 @@
 citHeader(
-  "displaceR is only an R interface. The model it runs -- DISPLACE -- was ",
-  "developed by Francois Bastardie and colleagues at DTU Aqua. If you publish ",
-  "results produced with this package, cite the DISPLACE publications below. ",
-  "There is no need to cite displaceR itself; if you want to record which ",
-  "interface you used, mention it in the methods text rather than the ",
-  "reference list."
+  "displaceR is an R interface to DISPLACE, the model developed by Francois ",
+  "Bastardie and colleagues at DTU Aqua. If you publish results produced with ",
+  "this package, cite the DISPLACE publications for the model and displaceR ",
+  "for the software used to run it. Report the DISPLACE build too: ",
+  "displace_version() gives the upstream commit."
+)
+
+bibentry(
+  bibtype = "Manual",
+  title   = "displaceR: an R wrapper for DISPLACE fisheries simulations",
+  author  = c(person("Pol", "Carb\u00f3-Mestre"),
+              person("Francois", "Bastardie"),
+              person("Tracey", "Mangin"),
+              person("Christopher M.", "Free")),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://github.com/pcarbomestre/displaceR",
+  header  = "To cite displaceR:"
 )
 
 bibentry(
@@ -21,7 +33,7 @@ bibentry(
   number  = "3",
   pages   = "366--386",
   doi     = "10.1139/cjfas-2013-0126",
-  header  = "The primary DISPLACE reference:"
+  header  = "To cite the DISPLACE model, the primary reference:"
 )
 
 bibentry(
