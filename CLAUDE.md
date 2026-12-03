@@ -52,6 +52,12 @@ document it as a known limitation.
   `catch_rate_by_row`, `trip_time_cap` and the empty-size-group N fix upstream.
   The manifest default since 2026-10-27 (`1.9.5-e454852e`), release tag
   `displace-1.9.5` (named by version, not SHA).
+- **Since 2026-12-02 the manifest publishes only `1.9.5-e454852e`.** Every
+  other build (1.6.6, 1.8.0 and 1.9.3, the westcoast builds included) was
+  withdrawn: its GitHub release and tag were deleted, and every branch except
+  `main` was removed. The release assets are backed up in
+  `../displaceR-release-backup/` and the old branches in
+  `../displaceR-branches.bundle`, both next to the repo and not in git.
 
 ## Architecture (three layers, deliberately separate)
 
@@ -380,6 +386,41 @@ output formats, SQLite schema.** Design for these changing.
   new upstream build. This is what catches interface drift early.
 - Version-aware readers in `R/formats/`, dispatched on installed DISPLACE version
 - `install_displace()` becomes the only thing users update on a new release
+
+## Package releases, citation and Zenodo
+
+displaceR is archived on Zenodo through its GitHub integration. 0.1.0
+(2026-12-03, tag `v0.1.0`) has version DOI `10.5281/zenodo.24767839`. The
+concept DOI `10.5281/zenodo.24767838` always resolves to the latest version.
+
+**Zenodo archives every published GitHub release in this repo.** That includes
+the `displace-*` binary releases, which share the repo with package releases.
+
+- **Package release** (tag `vX.Y.Z`):
+  1. Set `Version` in DESCRIPTION to `X.Y.Z` (drop `.9000`) and give NEWS.md a
+     `# displaceR X.Y.Z` heading.
+  2. In `CITATION.cff`, bump `version` and `date-released`. Keep `doi:` as the
+     concept DOI.
+  3. Validate with `cffconvert --validate -i CITATION.cff`. Merge with CI green.
+  4. Check that Zenodo is ON for `pcarbomestre/displaceR`
+     (zenodo.org → GitHub). Publish the release as a normal release, not a
+     pre-release or a draft.
+  5. Afterwards, add the new version DOI to `identifiers:` in `CITATION.cff`
+     and to the README citation, and bump DESCRIPTION to `X.Y.Z.9000`.
+- **DISPLACE binary release** (tag `displace-*`, from `build-displace.yml`):
+  switch Zenodo **OFF** for this repo first, and back ON afterwards.
+  Otherwise Zenodo archives the binaries as a new displaceR version, and that
+  can't be deleted.
+- **Do not add `.zenodo.json`.** Zenodo ignores `CITATION.cff` when one
+  exists.
+- **The citation is deliberate.** It is displaceR (Carbó-Mestre, Bastardie,
+  Mangin, Free) plus Bastardie, Nielsen and Miethe (2014) only. The other
+  three DISPLACE papers were removed on purpose. Keep `CITATION.cff`,
+  `inst/CITATION`, DESCRIPTION `Authors@R` and the README "Citing" section in
+  agreement. Francois Bastardie is a co-author of the package and the sole
+  copyright holder (`cph`) of DISPLACE, as upstream's `COPYRIGHT.txt` states.
+  DTU Aqua is not a copyright holder.
+- `^CITATION\.cff$` is in `.Rbuildignore`.
 
 ## Licensing
 
