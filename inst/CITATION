@@ -9,7 +9,8 @@ citHeader(
 bibentry(
   bibtype = "Manual",
   title   = "displaceR: an R wrapper for DISPLACE fisheries simulations",
-  author  = c(person("Pol", "Carb\u00f3-Mestre"),
+  author  = c(person("Pol", "Carb\u00f3-Mestre",
+                     comment = c(ORCID = "0009-0005-2630-498X")),
               person("Francois", "Bastardie"),
               person("Tracey", "Mangin"),
               person("Christopher M.", "Free")),

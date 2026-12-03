@@ -4,7 +4,8 @@ Version: 0.1.0.9000
 Authors@R: c(
     person("Pol", "Carbó-Mestre", email = "polcarbo@gmail.com",
            role = c("aut", "cre"),
-           comment = "Author of this R interface only, not of DISPLACE"),
+           comment = c(ORCID = "0009-0005-2630-498X",
+                       "Author of this R interface only, not of DISPLACE")),
     person("Francois", "Bastardie", email = "fba@aqua.dtu.dk",
            role = c("aut", "cph"),
            comment = "Co-author of this R package, and author and copyright
