@@ -11,9 +11,7 @@ Authors@R: c(
                       (https://github.com/frabas/DISPLACE_GUI), which this
                       package runs but does not modify"),
     person("Tracey", "Mangin", role = "aut"),
-    person("Christopher M.", "Free", role = "aut"),
-    person(family = "DTU Aqua", role = "cph",
-           comment = "Copyright holder of the DISPLACE simulator"))
+    person("Christopher M.", "Free", role = "aut"))
 Description: An R interface to 'DISPLACE', the dynamic, individual-based model
     for spatial fishing planning and effort displacement developed by Francois
     Bastardie and colleagues at DTU Aqua and described in Bastardie, Nielsen

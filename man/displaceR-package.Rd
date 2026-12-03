@@ -101,10 +101,5 @@ Authors:
   \item Christopher M. Free
 }
 
-Other contributors:
-\itemize{
-  \item  DTU Aqua (Copyright holder of the DISPLACE simulator) [copyright holder]
-}
-
 }
 \keyword{internal}

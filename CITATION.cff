@@ -58,7 +58,6 @@ references:
     authors:
       - given-names: Francois
         family-names: Bastardie
-      - name: DTU Aqua
     repository-code: "https://github.com/frabas/DISPLACE_GUI"
     url: "https://displace-project.org/"
     license: GPL-2.0
