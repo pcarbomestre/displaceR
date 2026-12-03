@@ -9,7 +9,10 @@ development versions 0.1.0.9000 to 0.1.0.9005 below is part of it.
   "cite DISPLACE, not displaceR" to "cite DISPLACE for the model and displaceR
   for the software used to run it".
 * Tracey Mangin and Christopher M. Free are added as authors.
-* The manifest default is still `1.9.5-e454852e`.
+* The manifest now lists only `1.9.5-e454852e`, the default. The 1.6.6, 1.8.0
+  and 1.9.3 builds (including the westcoast builds) are withdrawn and their
+  GitHub releases deleted, so `install_displace()` can no longer install them.
+  Binaries already in a user's cache keep working.
 
 # displaceR 0.1.0.9005
 
