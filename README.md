@@ -377,37 +377,20 @@ To cite `displaceR`:
 > [doi:10.5281/zenodo.24767839](https://doi.org/10.5281/zenodo.24767839)
 
 The DOI above is for version 0.1.0. To cite whichever version is newest, use
-the concept DOI [10.5281/zenodo.24767838](https://doi.org/10.5281/zenodo.24767838), which always resolves to the
-latest release.
+the concept DOI
+[10.5281/zenodo.24767838](https://doi.org/10.5281/zenodo.24767838), which
+always resolves to the latest release.
 
 GitHub's "Cite this repository" button and the Zenodo record read the same
 metadata from [`CITATION.cff`](CITATION.cff).
 
-To cite the DISPLACE model, the primary reference:
+To cite the DISPLACE model:
 
 > Bastardie F, Nielsen JR, Miethe T (2014). DISPLACE: a dynamic,
 > individual-based model for spatial fishing planning and effort displacement —
 > integrating underlying fish population models. *Canadian Journal of Fisheries
 > and Aquatic Sciences* 71(3):366–386.
 > [doi:10.1139/cjfas-2013-0126](https://doi.org/10.1139/cjfas-2013-0126)
-
-Further DISPLACE publications:
-
-> Bastardie F, Nielsen JR, Eigaard OR, Fock HO, Jonsson P, Bartolino V (2015).
-> Competition for marine space: modelling the Baltic Sea fisheries and effort
-> displacement under spatial restrictions. *ICES Journal of Marine Science*
-> 72(3):824–840. [doi:10.1093/icesjms/fsu215](https://doi.org/10.1093/icesjms/fsu215)
-
-> Bastardie F, Nielsen JR, Eero M, Fuga F, Rindorf A (2017). Effects of changes
-> in stock productivity and mixing on sustainable fishing and economic
-> viability. *ICES Journal of Marine Science* 74(2):535–551.
-> [doi:10.1093/icesjms/fsw083](https://doi.org/10.1093/icesjms/fsw083)
-
-> Bastardie F, Angelini S, Bolognini L, Fuga F, Manfredi C, Martinelli M,
-> Nielsen JR, Santojanni A, Scarcella G, Grati F (2017). Spatial planning for
-> fisheries in the Northern Adriatic: working toward viable and sustainable
-> fishing. *Ecosphere* 8(2):e01696.
-> [doi:10.1002/ecs2.1696](https://doi.org/10.1002/ecs2.1696)
 
 For reproducibility, also report the DISPLACE build in your methods text:
 the exact upstream commit, which `displace_version()` reports.
