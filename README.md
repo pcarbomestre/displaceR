@@ -1,7 +1,6 @@
 # displaceR <img src="man/figures/logo.svg" align="right" height="280" alt="displaceR logo" />
 
-<!-- Zenodo DOI badge: after the first release, replace with
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24767838.svg)](https://doi.org/10.5281/zenodo.24767838)
 
 > ### This is not the DISPLACE model
 >
@@ -375,8 +374,11 @@ To cite `displaceR`:
 
 > Carbó-Mestre P, Bastardie F, Mangin T, Free CM (2026). displaceR: an R
 > wrapper for DISPLACE fisheries simulations (R package version 0.1.0).
-> <https://github.com/pcarbomestre/displaceR>
-> <!-- DOI: add https://doi.org/10.5281/zenodo.XXXXXXX after the first release -->
+> [doi:10.5281/zenodo.24767839](https://doi.org/10.5281/zenodo.24767839)
+
+The DOI above is for version 0.1.0. To cite whichever version is newest, use
+the concept DOI [10.5281/zenodo.24767838](https://doi.org/10.5281/zenodo.24767838), which always resolves to the
+latest release.
 
 GitHub's "Cite this repository" button and the Zenodo record read the same
 metadata from [`CITATION.cff`](CITATION.cff).
