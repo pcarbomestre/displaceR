@@ -1,17 +1,18 @@
 Package: displaceR
 Title: Run the 'DISPLACE' Fisheries Simulator from R
-Version: 0.1.0.9005
+Version: 0.1.0
 Authors@R: c(
-    person("Pol", "Carbo Mestre", email = "polcarbo@gmail.com",
+    person("Pol", "Carbó-Mestre", email = "polcarbo@gmail.com",
            role = c("aut", "cre"),
            comment = "Author of this R interface only, not of DISPLACE"),
     person("Francois", "Bastardie", email = "fba@aqua.dtu.dk",
            role = c("aut", "cph"),
-           comment = "Author and copyright holder of the DISPLACE simulator
+           comment = "Co-author of this R package, and author and copyright
+                      holder of the DISPLACE simulator
                       (https://github.com/frabas/DISPLACE_GUI), which this
                       package runs but does not modify"),
-    person(family = "DTU Aqua", role = "cph",
-           comment = "Copyright holder of the DISPLACE simulator"))
+    person("Tracey", "Mangin", role = "aut"),
+    person("Christopher M.", "Free", role = "aut"))
 Description: An R interface to 'DISPLACE', the dynamic, individual-based model
     for spatial fishing planning and effort displacement developed by Francois
     Bastardie and colleagues at DTU Aqua and described in Bastardie, Nielsen
@@ -21,8 +22,9 @@ Description: An R interface to 'DISPLACE', the dynamic, individual-based model
     its input files, runs it, and reads its 'SQLite' and text outputs back into
     data frames, so that existing case studies can be driven from R on Linux,
     macOS and Windows. Modelled on the 'r4ss' / 'cmdstanr' pattern where the
-    backend is installed separately into a user directory. Please cite the
-    'DISPLACE' publications, not this package, when publishing results.
+    backend is installed separately into a user directory. When publishing
+    results, cite the 'DISPLACE' publications for the model and this package
+    for the software used to run it.
 License: GPL-2
 URL: https://github.com/pcarbomestre/displaceR,
     https://github.com/frabas/DISPLACE_GUI,
