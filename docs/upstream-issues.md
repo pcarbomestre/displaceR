@@ -612,6 +612,50 @@ For build comparisons (`tools/compare-displace-builds.sh`), a difference
 confined to this one value at a year end is this issue, not a build effect;
 confirm by repeating the run with the same build.
 
+## 21. 1.9.6 hardcodes 4 benthos functional groups -- **crashes with fewer**
+
+New in `v1.9.6` (`0be0c9bc`), from `135d3755` ("Restore the benthos depletion
+module"). `Vessel::do_catch()` sets
+
+```cpp
+int nbfuncid = 4; // HARDCODED FOR NOW   // commons/Vessel.cpp:4366
+```
+
+and `deplete_benthos_on_node()` then reads `Node::get_benthos_tot_biomass(f)`
+for `f = 0..3` on every fishing event with a swept area. The node vectors are
+sized from `nbbenthospops` in `config.dat`, so:
+
+| `nbbenthospops` | 1.9.5 | 1.9.6 |
+|---|---|---|
+| 0 | crashes while loading | crashes while loading |
+| 1, 2 | runs | `std::out_of_range` at the first fishing event (exit 134) |
+| 4 | runs | runs |
+| 5 | runs | runs; group 5 is never depleted |
+
+Tested with copies of `DISPLACE_input_minitest` (2 groups as shipped) with the
+per-group benthos and métier-loss files resized, golden test plus an 800-step
+run comparing `FuncGroups.bB` at tstep 0 and 745. The 0-group copy had
+header-only benthos files, so that row may reflect the test files rather than a
+hard limit.
+
+There is no way to turn the step off: in `SimModel.cpp` the check on the new
+`modelDirectKillingOnBenthos` option is commented out and
+`is_direct_killing_on_benthos` is always 1, and `deplete_benthos_on_node()` is
+called unconditionally. (In 1.9.5 the flag was never set from the scenario, so
+depletion was effectively always off.) Apps that do not model benthos are hit
+too. The westcoast app is not: it has 4 placeholder groups with zero biomass
+on every node, so depletion runs but changes nothing.
+
+The maintainer knows (email, 2026-12-21): the 4 is a placeholder until it is
+read from the input; the upstream R routines generate 4 groups by default.
+
+**How displaceR handles it:** 1.9.6 is published plain and is not the default.
+The limitation is in its manifest note. Because the minitest has 2 groups, the
+CI smoke test and the golden test fail against 1.9.6; that is this issue, not
+a build fault. The general form already exists in the same file (line 4677,
+`this->get_loc()->get_benthos_tot_biomass().size()`) if a build patch is ever
+wanted.
+
 ---
 
 # The ask that would make most of this moot

@@ -7,6 +7,11 @@
     "version string: include/version.h hardcodes VERSION and is not derived from",
     "git tags, so many different upstream commits all report '1.6.6'.",
     "",
+    "Labels: builds up to 1.9.5 are keyed '<version>-<sha8>'. From 1.9.6 on, upstream",
+    "tags its releases, so the label is the version alone ('1.9.6'). A later rebuild of",
+    "the same version replaces its entry; install_displace() sees the new sha256 and",
+    "reinstalls over the old copy.",
+    "",
     "Entries are added by hand from the step summary of the 'Build DISPLACE",
     "binary' workflow. Bump 'default' only once a build has been smoke-tested;",
     "users who pinned an older version keep working.",
@@ -42,6 +47,42 @@
   },
   "default": "1.9.5-e454852e",
   "versions": {
+    "1.9.6": {
+      "upstream_sha": "0be0c9bc5ff50c7abfb1c3a136fb13ae104f308f",
+      "upstream_ref": "v1.9.6",
+      "displace_version": "1.9.6",
+      "displace_build": "0",
+      "released": "2026-12-17",
+      "note": [
+        "Upstream 1.9.6: tag v1.9.6, commit 0be0c9bc. Plain upstream, no feature patches.",
+        "Not the default. New since 1.9.5: benthos depletion restored (direct killing is",
+        "always on), a fix for vessels whose fishing grounds change between quarters, and",
+        "an infinite-loop fix in alloc_while_saving_fuel. KNOWN LIMITATION: do_catch()",
+        "hardcodes 4 benthos functional groups (Vessel.cpp:4366). Fewer than 4 crashes at",
+        "the first fishing event (the minitest has 2, so it fails); more than 4 runs, but",
+        "groups beyond the 4th are never depleted. See docs/upstream-issues.md 21."
+      ],
+      "builds": {
+        "2.39": {
+          "url": "https://github.com/pcarbomestre/displaceR/releases/download/displace-1.9.6/displace-0be0c9bc5ff5-linux-x86_64-glibc2.39.tar.gz",
+          "sha256": "26ed61b968e187970e620d58be41cce0506fadb6859cc2e250d65dad77a64eef",
+          "arch": "x86_64",
+          "built_on": "ubuntu-24.04"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/pcarbomestre/displaceR/releases/download/displace-1.9.6/displace-0be0c9bc5ff5-macos-arm64.tar.gz",
+          "sha256": "aa0fc3399cb752f3ea077d97ea4475f5915af57276530ce1e9b20d6fe1b84c1d",
+          "arch": "arm64",
+          "built_on": "macos-15"
+        },
+        "windows-x86_64": {
+          "url": "https://github.com/pcarbomestre/displaceR/releases/download/displace-1.9.6/displace-0be0c9bc5ff5-windows-x86_64.tar.gz",
+          "sha256": "9d05c9e5d85b00496c7e95f167f821442d92968a946ad702584e4b632df69beb",
+          "arch": "x86_64",
+          "built_on": "windows-2022"
+        }
+      }
+    },
     "1.9.5-e454852e": {
       "upstream_sha": "e454852efe7af15f40e6649e4943af432bfde3a5",
       "upstream_ref": "e454852efe7af15f40e6649e4943af432bfde3a5",

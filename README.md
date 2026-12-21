@@ -120,8 +120,15 @@ install_displace(from = "displace-<sha>-<platform>.tar.gz")
 
 #### Choosing a DISPLACE version
 
-The manifest publishes one build, `1.9.5-e454852e` (plain upstream DISPLACE
-1.9.5). Earlier builds (1.6.6, 1.8.0, 1.9.3) were withdrawn in displaceR 0.1.0.
+The manifest publishes two builds, both plain upstream DISPLACE:
+
+- `1.9.5-e454852e`, DISPLACE 1.9.5. This is the default.
+- `"1.9.6"`, DISPLACE 1.9.6. It assumes exactly 4 benthos functional groups:
+  with fewer it crashes at the first fishing event, and with more the extra
+  groups are never depleted. See
+  [`docs/upstream-issues.md`](docs/upstream-issues.md) 21.
+
+Earlier builds (1.6.6, 1.8.0, 1.9.3) were withdrawn in displaceR 0.1.0.
 Several versions can still be installed side by side, for example one you built
 yourself with `install_displace(from = ...)`. Each lives in its own directory
 under the cache, keyed by its label.
@@ -132,7 +139,8 @@ install_displace()                        # the pinned default: plain upstream 1
 displace_installed()                      # what is on this machine
 
 # Pick one per run:
-run_displace(..., binary = displace_path("1.9.5-e454852e"))
+install_displace("1.9.6")
+run_displace(..., binary = displace_path("1.9.6"))
 ```
 
 The default is pinned for reproducibility and moves only deliberately. Do not
@@ -348,10 +356,11 @@ committed. See [`docs/upstream-issues.md`](docs/upstream-issues.md).
 ## Status
 
 The R package is complete and tested. `install_displace()` downloads DISPLACE
-1.9.5 for Linux x86_64 (glibc 2.39), macOS Apple Silicon and Windows x86_64.
+1.9.5 (the default) or 1.9.6 for Linux x86_64 (glibc 2.39), macOS Apple Silicon and Windows x86_64.
 
 **Verified where:** every published binary is built in CI and runs the minitest
-case study before it is released. On Linux and Windows CI also runs the
+case study before it is released. The exception is 1.9.6, which fails that run
+because the minitest has 2 benthos groups (`docs/upstream-issues.md` 21). On Linux and Windows CI also runs the
 package's full test suite, golden-file tests included, against the new binary;
 on macOS that suite was run by hand. The Windows binary has so far been run
 only on GitHub's Windows machines, not yet on an ordinary Windows PC --

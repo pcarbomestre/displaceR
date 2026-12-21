@@ -179,3 +179,23 @@ test_that("displace_installed reports what is in the cache", {
     expect_equal(inst$upstream_sha, "deadbeef")
   })
 })
+
+test_that("a rebuilt version is detected as stale, an unchanged one is not", {
+  stale <- displaceR:::install_is_stale
+  entry <- list(upstream_sha = "aaaa")
+  expect_false(stale(list(sha256 = "S1", upstream_sha = "aaaa"), entry, list(sha256 = "s1")))
+  expect_true(stale(list(sha256 = "s1"), entry, list(sha256 = "s2")))
+  ## No recorded checksum (older install): fall back to the upstream commit.
+  expect_true(stale(list(upstream_sha = "bbbb"), entry, list(sha256 = "s1")))
+  expect_false(stale(list(upstream_sha = "aaaa"), entry, list(sha256 = "s1")))
+  ## Nothing recorded at all is never stale, so old installs are not re-fetched.
+  expect_false(stale(list(), entry, list(sha256 = "s1")))
+
+  d <- withr_tempfile("")
+  dir.create(d)
+  writeLines(c("version: 1.9.6", "sha256: abc", "url: https://x/y: z"),
+             file.path(d, "displaceR-install.txt"))
+  rec <- displaceR:::read_install_record(d)
+  expect_equal(rec$sha256, "abc")
+  expect_equal(rec$url, "https://x/y: z")
+})

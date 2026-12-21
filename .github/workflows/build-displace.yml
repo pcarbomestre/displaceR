@@ -321,7 +321,7 @@ jobs:
   # macOS
   # ---------------------------------------------------------------------------
   #
-  # macos-14 and later are native Apple Silicon, so this produces an arm64
+  # macos-14 and later (we use macos-15; GitHub retired the 14 image) are native Apple Silicon, so this produces an arm64
   # binary. Dependencies come from Homebrew rather than apt, and the payload is
   # .dylib rather than .so, but tools/build-displace.sh already handles both --
   # it was developed against a local Apple Silicon build. Everything specific to
@@ -334,7 +334,7 @@ jobs:
   # .github/workflows/verify-shim.yml. See docs/upstream-issues.md 14.
   build-macos:
     if: inputs.build_macos
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Check out displaceR
         uses: actions/checkout@v4
@@ -472,7 +472,7 @@ jobs:
             "url": "${BASE}/${{ steps.package.outputs.name }}.tar.gz",
             "sha256": "${{ steps.package.outputs.sha256 }}",
             "arch": "${{ steps.package.outputs.arch }}",
-            "built_on": "macos-14"
+            "built_on": "macos-15"
           }
           JSON
             echo '```'

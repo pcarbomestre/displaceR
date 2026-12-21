@@ -270,16 +270,23 @@ install_displace <- function(version = NULL,
   dest <- file.path(displace_cache_dir(), version)
   exe <- file.path(dest, "displace")
 
-  if (file.exists(exe) && !overwrite) {
-    if (!quiet) {
-      msgf("DISPLACE %s is already installed at %s (use overwrite = TRUE to reinstall).",
-           version, dest)
-    }
-    return(invisible(exe))
-  }
-
   sel <- select_build(entry, version)
   build <- sel$build
+
+  if (file.exists(exe) && !overwrite) {
+    ## A label like "1.9.6" may be republished with a new build; an install
+    ## whose recorded build differs from the manifest's is replaced, not kept.
+    if (!install_is_stale(read_install_record(dest), entry, build)) {
+      if (!quiet) {
+        msgf("DISPLACE %s is already installed at %s (use overwrite = TRUE to reinstall).",
+             version, dest)
+      }
+      return(invisible(exe))
+    }
+    if (!quiet) {
+      msgf("DISPLACE %s has been rebuilt since it was installed; replacing it.", version)
+    }
+  }
   url <- build$url %||% stopf("manifest entry '%s' build '%s' has no url", version, sel$target)
 
   if (!quiet) {
@@ -348,6 +355,7 @@ install_displace <- function(version = NULL,
       sprintf("displace_version: %s", entry$displace_version %||% "unknown"),
       sprintf("glibc_target: %s", sel$target),
       sprintf("url: %s", url),
+      sprintf("sha256: %s", build$sha256 %||% "unknown"),
       sprintf("installed_at: %s", format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"))),
     file.path(dest, "displaceR-install.txt")
   )
@@ -356,6 +364,31 @@ install_displace <- function(version = NULL,
     msgf("Installed. displace_path() -> %s", exe)
   }
   invisible(exe)
+}
+
+## The key: value pairs install_displace() wrote to displaceR-install.txt, as a
+## named list. Empty when the file is missing.
+read_install_record <- function(dir) {
+  f <- file.path(dir, "displaceR-install.txt")
+  if (!file.exists(f)) {
+    return(list())
+  }
+  lines <- grep("^[a-z_0-9]+: ", readLines(f, warn = FALSE), value = TRUE)
+  stats::setNames(as.list(sub("^[^:]+: ", "", lines)), sub(":.*$", "", lines))
+}
+
+## Whether an installed copy no longer matches the manifest's build. Compares
+## the asset checksum when both sides have one, else the upstream commit.
+## Installs that recorded neither (older displaceR) are never called stale.
+install_is_stale <- function(record, entry, build) {
+  known <- function(x) !is.null(x) && nzchar(x) && x != "unknown"
+  if (known(record$sha256) && known(build$sha256)) {
+    return(!identical(tolower(record$sha256), tolower(build$sha256)))
+  }
+  if (known(record$upstream_sha) && known(entry$upstream_sha)) {
+    return(!identical(record$upstream_sha, entry$upstream_sha))
+  }
+  FALSE
 }
 
 ## Unpack (or copy) a payload into `dest`, atomically.
