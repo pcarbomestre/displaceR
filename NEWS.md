@@ -1,5 +1,21 @@
 # displaceR 0.1.0.9000
 
+* DISPLACE 1.9.6 is available: `install_displace("1.9.6")`. It is plain
+  upstream `v1.9.6` (`0be0c9bc`) for Linux (glibc >= 2.39), macOS arm64
+  (macOS >= 15) and Windows x86_64, published under the release
+  `displace-1.9.6`. The default stays `1.9.5-e454852e`. New upstream: benthos
+  depletion is restored and always on, vessels whose fishing grounds change
+  between quarters no longer crash, and `alloc_while_saving_fuel` no longer
+  loops forever. **Known limitation:** 1.9.6 assumes exactly 4 benthos
+  functional groups. With fewer it crashes at the first fishing event, and with
+  more the extra groups are never depleted (`docs/upstream-issues.md` 21).
+* New manifest labels are the DISPLACE version alone (`"1.9.6"`). Earlier labels
+  keep their `-<sha8>` suffix. If a version is rebuilt, `install_displace()`
+  notices that the checksum changed and reinstalls it instead of keeping the
+  old copy.
+* The macOS binaries are now built on `macos-15`, because GitHub retired the
+  `macos-14` runner.
+
 * displaceR 0.1.0 is archived on Zenodo, DOI
   [10.5281/zenodo.24767839](https://doi.org/10.5281/zenodo.24767839) (concept DOI for all versions:
   [10.5281/zenodo.24767838](https://doi.org/10.5281/zenodo.24767838)). `CITATION.cff`, `citation("displaceR")` and

@@ -52,7 +52,19 @@ document it as a known limitation.
   `catch_rate_by_row`, `trip_time_cap` and the empty-size-group N fix upstream.
   The manifest default since 2026-10-27 (`1.9.5-e454852e`), release tag
   `displace-1.9.5` (named by version, not SHA).
-- **Since 2026-12-02 the manifest publishes only `1.9.5-e454852e`.** Every
+- 1.9.6 = tag `v1.9.6` = `0be0c9bc5ff50c7abfb1c3a136fb13ae104f308f` (2026-12-17);
+  reports `1.9.6 build 0`. Builds plain. Added to the manifest 2026-12-21 as
+  `"1.9.6"` (not the default), release `displace-1.9.6`. Hardcodes 4 benthos
+  functional groups, so it **fails the minitest** (2 groups); the user chose to
+  publish it plain anyway, and the maintainer knows. See
+  `docs/upstream-issues.md` 21.
+- **Labels:** up to 1.9.5 the manifest key is `<version>-<sha8>`. From 1.9.6 on
+  it is the version alone; a rebuild replaces the entry and assets, and
+  `install_displace()` reinstalls when the recorded sha256 differs.
+- **Build runners:** macOS builds on `macos-15` (GitHub retired `macos-14`).
+  The smoke step has `continue-on-error`, so check its *outcome* in the log, not
+  the step conclusion. The Linux and macOS publish steps are not gated on it.
+- **From 2026-12-02 to 2026-12-21 the manifest published only `1.9.5-e454852e`.** Every
   other build (1.6.6, 1.8.0 and 1.9.3, the westcoast builds included) was
   withdrawn: its GitHub release and tag were deleted, and every branch except
   `main` was removed. The release assets are backed up in
